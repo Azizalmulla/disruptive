@@ -1,6 +1,6 @@
 import Image from "next/image"
 
-export function FooterSection() {
+export function FooterSection({ homeNavigation = false }: { homeNavigation?: boolean }) {
   return (
     <footer
       id="contact"
@@ -36,7 +36,7 @@ export function FooterSection() {
               ].map(([href, label]) => (
                 <a
                   key={href}
-                  href={href}
+                  href={homeNavigation && href.startsWith("#") ? `/${href}` : href}
                   className="text-sm font-medium text-brand-ink transition-colors hover:text-[#526f7b]"
                 >
                   {label}
@@ -74,6 +74,11 @@ export function FooterSection() {
           </p>
           <p className="font-body text-xs text-brand-fog">Kuwait · Built for real operations</p>
         </div>
+        <nav aria-label="Disruptive Messaging legal" className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 font-body text-xs text-brand-fog">
+          <span>Disruptive Messaging</span>
+          <a href="/disruptive-messaging/privacy" className="underline-offset-4 hover:text-brand-ink hover:underline">Privacy policy</a>
+          <a href="/disruptive-messaging/data-deletion" className="underline-offset-4 hover:text-brand-ink hover:underline">Data deletion</a>
+        </nav>
       </div>
     </footer>
   )
